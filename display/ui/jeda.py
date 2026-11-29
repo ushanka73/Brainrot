@@ -16,7 +16,7 @@ ctx.set_line_width(2)
 ctx.stroke()
 
 # judul + subjudul
-ctx.select_font_face("Liberation Sans", 0, 1)
+ctx.select_font_face("Liberation Sans", cairo.FONT_SLANT_NORMAL, cairo.FONT_WEIGHT_BOLD)
 teks = "Permainan Dijeda"
 ctx.set_font_size(42)
 ctx.set_source_rgb(*GELAP)
@@ -38,13 +38,12 @@ for i, nama in enumerate(["Lanjutkan", "Ulangi", "Ke Menu Utama"]):
     ctx.fill_preserve()
     ctx.set_source_rgb(*GELAP)
     ctx.stroke()
-
-    teks = nama
     ctx.set_source_rgb(*(TERANG if utama else GELAP))
-    ctx.move_to(surface.get_width() / 2 - ctx.text_extents(teks).x_advance / 2, y + 37)
-    ctx.show_text(teks)
+    ctx.move_to(surface.get_width() / 2 - ctx.text_extents(nama).x_advance / 2, y + 37)
+    ctx.show_text(nama)
 
-main_folder = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-asset_folder = os.path.join(main_folder, "asset", "menu")
-os.makedirs(asset_folder, exist_ok=True)
-surface.write_to_png(os.path.join(asset_folder, "menu_jeda.png"))
+if __name__ == "__main__":
+    main_folder = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+    asset_folder = os.path.join(main_folder, "asset", "menu")
+    os.makedirs(asset_folder, exist_ok=True)
+    surface.write_to_png(os.path.join(asset_folder, "menu_jeda.png"))

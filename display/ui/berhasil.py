@@ -16,14 +16,14 @@ ctx.set_line_width(2)
 ctx.stroke()
 
 # judul + subjudul
-ctx.select_font_face("Liberation Sans", 0, 1)
+ctx.select_font_face("Liberation Sans", cairo.FONT_SLANT_NORMAL, cairo.FONT_WEIGHT_BOLD)
 teks = "Lantai Selesai"
 ctx.set_font_size(42)
 ctx.set_source_rgb(*GELAP)
 ctx.move_to(surface.get_width() / 2 - ctx.text_extents(teks).x_advance / 2, 258)
 ctx.show_text(teks)
 
-ctx.select_font_face("Liberation Sans", 0, 0)
+ctx.select_font_face("Liberation Sans", cairo.FONT_SLANT_NORMAL, cairo.FONT_WEIGHT_NORMAL)
 ctx.set_font_size(20)
 for teks, y in [
     ("Dava berhasil menemukan pintu keluar.", 314),
@@ -33,7 +33,7 @@ for teks, y in [
     ctx.show_text(teks)
 
 # tombol
-ctx.select_font_face("Liberation Sans", 0, 1)
+ctx.select_font_face("Liberation Sans", cairo.FONT_SLANT_NORMAL, cairo.FONT_WEIGHT_BOLD)
 ctx.set_font_size(21)
 for i, nama in enumerate(["Lantai Berikutnya", "Ulangi Lantai"]):
     x = 340 + i * 310
@@ -47,7 +47,8 @@ for i, nama in enumerate(["Lantai Berikutnya", "Ulangi Lantai"]):
     ctx.move_to(x + 145 - ctx.text_extents(nama).x_advance / 2, 453)
     ctx.show_text(nama)
 
-main_folder = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-asset_folder = os.path.join(main_folder, "asset", "menu")
-os.makedirs(asset_folder, exist_ok=True)
-surface.write_to_png(os.path.join(asset_folder, "menu_berhasil.png"))
+if __name__ == "__main__":
+    main_folder = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+    asset_folder = os.path.join(main_folder, "asset", "menu")
+    os.makedirs(asset_folder, exist_ok=True)
+    surface.write_to_png(os.path.join(asset_folder, "menu_berhasil.png"))
