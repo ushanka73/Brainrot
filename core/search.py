@@ -1,7 +1,9 @@
 import heapq
 from core.maze import bisa_dilewati
 
-ARAH =[(-1,0),(1,0),(0,-1),(0,1)]
+ARAH = [(-1,0),(1,0),(0,-1),(0,1)]
+
+# DASH = [(-2,0)()]
 
 def heuristic(A,B):
     r1, c1 = A
