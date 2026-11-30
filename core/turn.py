@@ -65,19 +65,20 @@ def jalankan_giliran(state, arah):
     state["langkah_lantai"] += 1
     state["total_langkah"] += 1
 
+    hytam_lama = state["pos_hytam"]
+    bayang_lama = state["pos_bayang"]
+
+
+    if dava_baru == hytam_lama or (state["bayang_aktif"] and dava_baru == bayang_lama):
+        state["status"] = config.HASIL_KALAH
+        return config.HASIL_KALAH
+
     if dava_baru == state["pos_exit"]:
         if state["lantai"] >= config.TOTAL_LANTAI:
             state["status"] = config.HASIL_MENANG
         else:
             state["status"] = config.HASIL_LANTAI_SELESAI
         return state["status"]
-
-    hytam_lama = state["pos_hytam"]
-    bayang_lama = state["pos_bayang"]
-
-    if dava_baru == hytam_lama or (state["bayang_aktif"] and dava_baru == bayang_lama):
-        state["status"] = config.HASIL_KALAH
-        return config.HASIL_KALAH
 
     hytam_baru = _gerak_pengejar(state["peta"], hytam_lama, dava_baru)
     state["pos_hytam"] = hytam_baru
@@ -86,7 +87,7 @@ def jalankan_giliran(state, arah):
         return config.HASIL_KALAH
 
     if state["bayang_aktif"]:
-        target = target_bayang(state["peta"], dava_baru, arah)
+        target = target_bayang(state["peta"], dava_baru, arah, bayang_lama)
         bayang_baru = _gerak_pengejar(state["peta"], bayang_lama, target)
         state["pos_bayang"] = bayang_baru
         if _kena_tabrakan(dava_baru, dava_lama, bayang_baru, bayang_lama):
