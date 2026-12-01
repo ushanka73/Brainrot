@@ -47,7 +47,11 @@ def BestFS(peta, start, goal):
     jalur.reverse ()
     return jalur
 
-def target_bayang(peta, pos_dava, arah_terakhir):
+JARAK_SERANG_BAYANG = 3
+
+def target_bayang(peta, pos_dava, arah_terakhir, pos_bayang=None):
+    if pos_bayang is not None and heuristic(pos_bayang, pos_dava) <= JARAK_SERANG_BAYANG:
+        return pos_dava
     dr, dc = arah_terakhir
     target = pos_dava
     for x in range(3):
