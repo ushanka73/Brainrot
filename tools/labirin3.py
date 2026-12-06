@@ -140,7 +140,7 @@ for baris in range(BARIS):
         karakter = PETA[baris][kolom]
 
         ctx.save()
-        ctx.translate(kolom * UKURAN, baris * UKURAN)   # geser ke kotak yang dituju
+        ctx.translate(kolom * UKURAN, baris * UKURAN)   
 
         if karakter == "#":
             gambar_tembok(ctx)

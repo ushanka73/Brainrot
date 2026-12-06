@@ -107,11 +107,9 @@ def gambar_lantai(ctx, ukuran, warna):
     ctx.rectangle(0, 0, ukuran, ukuran)
     ctx.clip()
 
-    # isinya lantai
     ctx.set_source_rgb(*isi)
     ctx.paint()
 
-    # sisi atas & kirinya: agak lebih terang
     ctx.set_source_rgb(*terang)
     ctx.move_to(0, 1)
     ctx.line_to(ukuran, 1)
@@ -122,7 +120,6 @@ def gambar_lantai(ctx, ukuran, warna):
     ctx.line_to(1, ukuran)
     ctx.stroke()
 
-    # sisi bawah sama kanan: sedikit lebih gelap (garis antar kotak)
     ctx.set_source_rgb(*gelap)
     ctx.move_to(0, ukuran - 1)
     ctx.line_to(ukuran, ukuran - 1)
@@ -140,8 +137,7 @@ for baris in range(BARIS):
         karakter = PETA[baris][kolom]
 
         ctx.save()
-        ctx.translate(kolom * UKURAN, baris * UKURAN)   # geser ke kotak yang dituju
-
+        ctx.translate(kolom * UKURAN, baris * UKURAN)   
         if karakter == "#":
             gambar_tembok(ctx)
         else:
